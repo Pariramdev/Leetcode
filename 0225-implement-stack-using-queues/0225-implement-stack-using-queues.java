@@ -1,28 +1,38 @@
 class MyStack {
-    Queue<Integer>q= new LinkedList<>();
+   Queue<Integer>q1= new LinkedList<>();
+   Queue<Integer>q2=  new LinkedList<>();
 
     public MyStack() {
         
     }
     
     public void push(int x) {
-        q.add(x);
-        for(int i=0;i<q.size()-1;i++){
-            q.add(q.remove());
+        while(!q1.isEmpty()){
+            q2.add(q1.peek());
+            q1.remove();
         }
+        q1.add(x);
+        while(!q2.isEmpty()){
+            q1.add(q2.peek());
+            q2.remove();
+        }
+       
     }
     
     public int pop() {
-        return q.remove();
+       int item=q1.peek();
+       q1.remove();
+       return item;
     }
     
     public int top() {
-        return q.peek();
-        
+       
+        return q1.peek();
     }
     
     public boolean empty() {
-        return q.isEmpty();
+        return q1.isEmpty();
+       
     }
 }
 
